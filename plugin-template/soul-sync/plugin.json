@@ -1,0 +1,41 @@
+{
+  "id": "community.soulsync",
+  "name": "SoulSync",
+  "version": "0.1.0",
+  "executable": "plugin.py",
+  "args": [],
+  "capabilities": ["search", "download"],
+  "settings": [
+    {
+      "key": "base_url",
+      "type": "string",
+      "label": "SoulSync URL",
+      "required": true
+    },
+    {
+      "key": "api_key",
+      "type": "secret",
+      "label": "SoulSync API key",
+      "required": true
+    },
+    {
+      "key": "soul_sync_path_prefix",
+      "type": "string",
+      "label": "SoulSync music path prefix",
+      "required": true
+    },
+    {
+      "key": "nightingale_path_prefix",
+      "type": "string",
+      "label": "Nightingale music path prefix",
+      "required": true
+    },
+    {
+      "key": "audio_format",
+      "type": "select",
+      "label": "Cached audio format",
+      "options": ["flac", "mp3"],
+      "default": "flac"
+    }
+  ]
+}

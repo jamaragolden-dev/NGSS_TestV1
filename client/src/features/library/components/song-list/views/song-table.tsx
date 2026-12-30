@@ -125,10 +125,13 @@ export const SongTable = ({
       <tbody>
         {songs.map((song, index) => (
           <Fragment key={songKey(song)}>
-            {pluginStartIndex !== null && index === pluginStartIndex && index > 0 ? (
-              <tr aria-hidden="true">
-                <td colSpan={columns.length} className="px-2 py-2">
-                  <Separator />
+            {pluginStartIndex !== null && index === pluginStartIndex ? (
+              <tr>
+                <td colSpan={columns.length} className="px-2 pt-3 pb-2">
+                  <div className="mb-2 text-xs font-semibold text-muted-foreground">
+                    {t('library.songList.remoteResults')}
+                  </div>
+                  {index > 0 ? <Separator /> : null}
                 </td>
               </tr>
             ) : null}
@@ -142,10 +145,13 @@ export const SongTable = ({
         ))}
         {pluginLoading ? (
           <>
-            {pluginStartIndex !== null && pluginStartIndex > 0 ? (
-              <tr aria-hidden="true">
-                <td colSpan={columns.length} className="px-2 py-2">
-                  <Separator />
+            {pluginStartIndex !== null ? (
+              <tr>
+                <td colSpan={columns.length} className="px-2 pt-3 pb-2">
+                  <div className="mb-2 text-xs font-semibold text-muted-foreground">
+                    {t('library.songList.remoteResults')}
+                  </div>
+                  {pluginStartIndex > 0 ? <Separator /> : null}
                 </td>
               </tr>
             ) : null}

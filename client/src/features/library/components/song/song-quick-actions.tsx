@@ -12,6 +12,7 @@ import {
 import { ContextMenu as ContextMenuPrimitive } from 'radix-ui';
 
 import { usePluginDownloadState } from '@/features/library/hooks/use-plugin-download-state';
+import { isRemotePluginSong } from '@/features/library/lib/plugin-song';
 import { t } from '@/i18n';
 import { Button } from '@/shared/components/ui/button';
 import type { QueuedStatus } from '@/types/QueuedStatus';
@@ -47,6 +48,7 @@ export function SongQuickActions({
 }: SongQuickActionsProps) {
   const status = getSongStatusInfo(song.is_analyzed, queueStatus);
   const pluginDownload = usePluginDownloadState(song);
+  const isRemoteSong = isRemotePluginSong(song);
   const analysisBusy =
     queueStatus === 'Queued' || status.isAnalyzing === true || pluginDownload !== null;
   const disabled = status.isReady !== true;
@@ -70,8 +72,17 @@ export function SongQuickActions({
                 onAnalyze(song);
               }}
               aria-haspopup="menu"
-              aria-label={t('library.quickActions.analyzeLabel', { title: song.title })}
-              title={t('library.song.songQuickActions.analyzeRightClickForOptions')}
+              aria-label={t(
+                isRemoteSong
+                  ? 'library.quickActions.downloadAndAnalyzeLabel'
+                  : 'library.quickActions.analyzeLabel',
+                { title: song.title },
+              )}
+              title={t(
+                isRemoteSong
+                  ? 'library.song.songQuickActions.downloadAndAnalyze'
+                  : 'library.song.songQuickActions.analyzeRightClickForOptions',
+              )}
             >
               {pluginDownload === null ? (
                 <AudioLinesIcon />
@@ -90,7 +101,11 @@ export function SongQuickActions({
                 onSelect={() => onAnalyze(song)}
               >
                 <AudioLinesIcon />
-                {t('library.song.songQuickActions.analyzeSong')}
+                {t(
+                  isRemoteSong
+                    ? 'library.song.songQuickActions.downloadAndAnalyze'
+                    : 'library.song.songQuickActions.analyzeSong',
+                )}
               </ContextMenuPrimitive.Item>
               {song.transcript_source !== 'Usdx' ? (
                 <ContextMenuPrimitive.Item

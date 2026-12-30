@@ -4,6 +4,9 @@ A minimal Python data source plugin for Nightingale. Copy this folder, change
 `plugin.json`, replace the example search/resolve/download functions with your
 service, and install it from **Settings → Plugins**.
 
+For a ready-to-configure SoulSync integration, see
+[soul-sync/README.md](./soul-sync/README.md).
+
 The example answers every search with one demo result (`ref_id: "demo"`) and
 downloads a generated two-second WAV tone, so you can verify the whole search →
 download → analyze flow without any external service.

@@ -31,9 +31,12 @@ export const SongGrid = ({
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-3 p-1">
       {songs.map((song, index) => (
         <Fragment key={songKey(song)}>
-          {pluginStartIndex !== null && index === pluginStartIndex && index > 0 ? (
-            <li className="col-span-full py-1" aria-hidden="true">
-              <Separator />
+          {pluginStartIndex !== null && index === pluginStartIndex ? (
+            <li className="col-span-full pt-2">
+              <div className="mb-2 text-xs font-semibold text-muted-foreground">
+                {t('library.songList.remoteResults')}
+              </div>
+              {index > 0 ? <Separator /> : null}
             </li>
           ) : null}
           <li>
@@ -47,9 +50,12 @@ export const SongGrid = ({
       ))}
       {pluginLoading ? (
         <>
-          {pluginStartIndex !== null && pluginStartIndex > 0 ? (
-            <li className="col-span-full py-1" aria-hidden="true">
-              <Separator />
+          {pluginStartIndex !== null ? (
+            <li className="col-span-full pt-2">
+              <div className="mb-2 text-xs font-semibold text-muted-foreground">
+                {t('library.songList.remoteResults')}
+              </div>
+              {pluginStartIndex > 0 ? <Separator /> : null}
             </li>
           ) : null}
           <li className="col-span-full flex items-center gap-2 px-1 py-3 text-xs text-muted-foreground">
